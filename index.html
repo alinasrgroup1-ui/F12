@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Formula 1 Grid</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for F1 aesthetic */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e; /* Dark racing background */
+            color: #f0f0f0;
+        }
+        .card-container {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        /* F1-style typography for car numbers */
+        .driver-number {
+            font-size: 2.5rem; /* Larger font size */
+            font-weight: 800; /* Extra bold */
+            line-height: 1;
+            letter-spacing: -2px; /* Tighten up spacing */
+        }
+    </style>
+    <!-- Tailwind Custom Configuration for JIT mode to allow custom hex colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'red-bull-main': '#0A1C47',
+                        'red-bull-secondary': '#E71D36',
+                        'mercedes-main': '#00A69C',
+                        'ferrari-main': '#DC0000',
+                        'mclaren-main': '#FF8700',
+                        'aston-martin-main': '#005F65',
+                        'alpine-main': '#F593AC',
+                        'williams-main': '#0076B6',
+                        'racing-bulls-main': '#00A6E8',
+                        'sauber-main': '#00E400',
+                        'haas-main': '#B60000',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="text-center mb-10 md:mb-16">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight">
+            2025 <span class="text-red-bull-secondary">FORMULA 1</span> GRID
+        </h1>
+        <p class="text-xl text-gray-400 mt-2">Confirmed Teams and Driver Line-ups</p>
+    </header>
+
+    <main>
+        <div id="f1-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Team Cards will be injected here by JavaScript -->
+        </div>
+    </main>
+
+    <script>
+        // Data for F1 teams and drivers for the 2025 season
+        const teams = [
+            { name: "Oracle Red Bull Racing", d1: "Max Verstappen", n1: 1, d2: "Liam Lawson", n2: 30, color: "bg-red-bull-main", accent: "text-red-bull-secondary", text: "text-white" },
+            { name: "Scuderia Ferrari HP", d1: "Charles Leclerc", n1: 16, d2: "Lewis Hamilton", n2: 44, color: "bg-ferrari-main", accent: "text-yellow-400", text: "text-white" },
+            { name: "Mercedes-AMG PETRONAS F1 Team", d1: "George Russell", n1: 63, d2: "Kimi Antonelli", n2: 12, color: "bg-mercedes-main", accent: "text-black", text: "text-black" }, // Using black text for contrast against turquoise
+            { name: "McLaren Formula 1 Team", d1: "Lando Norris", n1: 4, d2: "Oscar Piastri", n2: 81, color: "bg-black", accent: "text-mclaren-main", text: "text-white" }, // Using black background to highlight orange accent
+            { name: "Aston Martin Aramco F1 Team", d1: "Fernando Alonso", n1: 14, d2: "Lance Stroll", n2: 18, color: "bg-aston-martin-main", accent: "text-white", text: "text-white" },
+            { name: "BWT Alpine F1 Team", d1: "Pierre Gasly", n1: 10, d2: "Jack Doohan", n2: 7, color: "bg-alpine-main", accent: "text-[#005080]", text: "text-[#005080]" }, // Pink background, blue text
+            { name: "Williams Racing", d1: "Carlos Sainz", n1: 55, d2: "Alex Albon", n2: 23, color: "bg-williams-main", accent: "text-white", text: "text-white" },
+            { name: "Visa Cash App Racing Bulls F1 Team", d1: "Yuki Tsunoda", n1: 22, d2: "Isack Hadjar", n2: 6, color: "bg-racing-bulls-main", accent: "text-red-bull-main", text: "text-white" },
+            { name: "Stake F1 Team Kick Sauber", d1: "Nico Hülkenberg", n1: 27, d2: "Gabriel Bortoleto", n2: 5, color: "bg-sauber-main", accent: "text-black", text: "text-black" }, // Green background, black text
+            { name: "MoneyGram Haas F1 Team", d1: "Esteban Ocon", n1: 31, d2: "Oliver Bearman", n2: 87, color: "bg-gray-800", accent: "text-red-600", text: "text-white" }, // Black/dark gray for Haas, red accent
+        ];
+
+        const f1Grid = document.getElementById('f1-grid');
+
+        const createDriverBlock = (name, number, accentColor, textColor) => `
+            <div class="flex items-center space-x-4 p-3 ${textColor}">
+                <div class="driver-number ${accentColor}">
+                    ${number}
+                </div>
+                <div>
+                    <p class="font-semibold text-lg">${name}</p>
+                </div>
+            </div>
+        `;
+
+        teams.forEach(team => {
+            const teamCard = document.createElement('div');
+            teamCard.className = `card-container ${team.color} p-5 rounded-xl shadow-2xl overflow-hidden relative`;
+            
+            // Generate the content for the card
+            teamCard.innerHTML = `
+                <!-- Team Name Header -->
+                <div class="mb-4 pb-4 border-b border-opacity-30 border-white">
+                    <h2 class="text-2xl font-bold tracking-wider ${team.text}">${team.name}</h2>
+                </div>
+
+                <!-- Driver 1 -->
+                ${createDriverBlock(team.d1, team.n1, team.accent, team.text)}
+                
+                <!-- Separator -->
+                <div class="w-full h-px my-4 bg-white opacity-20"></div>
+
+                <!-- Driver 2 -->
+                ${createDriverBlock(team.d2, team.n2, team.accent, team.text)}
+
+                <!-- Decorative F1 Style Stripe -->
+                <div class="absolute inset-x-0 bottom-0 h-2" style="background-color: ${team.accent.replace('text-', '') === 'yellow-400' ? '#FFD700' : 
+                                                                                                    (team.accent.replace('text-', '') === 'red-bull-secondary' ? '#E71D36' : 
+                                                                                                    (team.accent.replace('text-', '') === 'mclaren-main' ? '#FF8700' : 
+                                                                                                    (team.accent.replace('text-', '') === 'red-600' ? '#DC2626' : 
+                                                                                                    (team.accent.replace('text-', '') === 'black' ? '#000000' : 
+                                                                                                    '#FFFFFF'))))}"></div>
+            `;
+            f1Grid.appendChild(teamCard);
+        });
+    </script>
+</body>
+</html>
